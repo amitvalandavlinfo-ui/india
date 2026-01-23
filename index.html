@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Republic Day India | ASR Connect</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="text-gray-800">
+
+    <!-- Tricolor Background -->
+    <div class="tricolor-bg"></div>
+
+    <!-- Intro Overlay -->
+    <div id="intro-overlay">
+        <canvas id="intro-canvas"></canvas>
+        <div id="intro-text-1"
+            class="typewriter-text text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-white to-green-500">
+            ASR Connect | ASR 555
+        </div>
+        <div id="intro-text-1"
+            class="typewriter-text text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-white to-green-500">
+            Happy Republic Day 🇮🇳
+        </div>
+        <div id="intro-text-2" class="typewriter-text text-xl mt-4 text-gray-300 font-light">
+            26 January – The Pride of India
+        </div>
+        <button id="enter-btn"
+            class="mt-8 px-8 py-3 border border-white rounded-full hover:bg-white hover:text-black transition duration-300 opacity-0 transform translate-y-4">
+            Jai Hind (Enter)
+        </button>
+    </div>
+
+    <!-- Audio Player (Hidden) -->
+    <audio id="bg-music" loop  muted playsinline>
+        <source src="./song/songg.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Floating Music Button -->
+    <div class="audio-fab paused" id="music-toggle" title="Play/Pause Music">
+        <div class="music-bars flex gap-1 items-end h-4">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold font-montserrat tracking-wide">
+                <span class="text-orange-500">AVL INFO |</span><span class="text-blue-900"> ASR </span><span
+                    class="text-green-600">Connect</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm">
+                <a href="#hero" class="hover:text-orange-500 transition">Home</a>
+                <a href="#history" class="hover:text-blue-900 transition">History</a>
+                <a href="#gallery" class="hover:text-green-600 transition">Gallery</a>
+                <a href="#quiz" class="hover:text-orange-500 transition">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center pt-20 relative px-4">
+
+        <!-- SVG FLAG IMPLEMENTATION -->
+        <div class="flag-container w-full max-w-3xl aspect-[3/2] relative mb-12 opacity-0 transform translate-y-10"
+            id="hero-flag">
+            <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"
+                class="w-full h-full rounded-lg shadow-2xl">
+                <!-- Saffron Band -->
+                <rect x="0" y="0" width="900" height="200" fill="#FF9933" />
+                <!-- White Band -->
+                <rect x="0" y="200" width="900" height="200" fill="#FFFFFF" />
+                <!-- Green Band -->
+                <rect x="0" y="400" width="900" height="200" fill="#138808" />
+
+                <!-- Ashoka Chakra Group -->
+                <!-- The center of the flag is 450, 300. The Chakra diameter is roughly 3/4 of white band height (approx 150px) -->
+                <!-- We translate the group to the center, then rotate the inner group around 0,0 -->
+                <g transform="translate(450, 300)">
+                    <g class="chakra-group">
+                        <!-- Outer Circle -->
+                        <circle cx="0" cy="0" r="85" fill="none" stroke="#000080" stroke-width="4" />
+
+                        <!-- 24 Spokes (15 degrees each) -->
+                        <g id="spokes" stroke="#000080" stroke-width="2" stroke-linecap="round">
+                            <!-- Generated via JS loop below to keep HTML clean, but for single file compliance, written manually or concise script -->
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(0)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(15)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(30)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(45)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(60)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(75)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(90)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(105)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(120)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(135)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(150)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(165)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(180)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(195)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(210)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(225)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(240)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(255)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(270)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(285)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(300)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(315)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(330)" />
+                            <line x1="0" y1="0" x2="0" y2="-85" transform="rotate(345)" />
+                        </g>
+
+                        <!-- Center Hub -->
+                        <circle cx="0" cy="0" r="10" fill="#000080" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <div class="text-center space-y-4 max-w-2xl px-4 hero-text opacity-0">
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">
+                Celebrating the Spirit of <span class="text-orange-500">Unity</span> & <span
+                    class="text-green-600">Democracy</span>
+            </h1>
+            <p class="text-lg text-gray-600">
+                Honoring the day the Constitution of India came into effect.
+            </p>
+            <div class="pt-6">
+                <a href="#history"
+                    class="px-8 py-3 bg-blue-900 text-white rounded-full font-semibold hover:bg-blue-800 transition shadow-lg inline-block">Explore
+                    History</a>
+            </div>
+
+            <p class="mt-8 text-xs text-gray-500 tracking-wide">
+                An initiative by <span class="font-medium text-gray-700">AVL Infotech</span> ·
+                Powered by <span class="font-medium text-gray-700">ASR-555</span> &
+                <span class="font-medium text-gray-700">ASR Connect</span>
+            </p>
+        </div>
+
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 animate-bounce opacity-50">
+            <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- History / Educational Section -->
+    <section id="history" class="py-20 px-6 bg-white/50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 section-title">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-900">Why We Celebrate</h2>
+                <div class="w-20 h-1 bg-orange-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="info-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-orange-500">
+                    <div class="text-4xl mb-4">📜</div>
+                    <h3 class="text-xl font-bold mb-3">The Constitution</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Adopted on 26th November 1949, it came into effect on 26th January 1950, making India a
+                        sovereign, socialist, secular, and democratic republic.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="info-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-white border-x-2">
+                    <div class="text-4xl mb-4">🏛️</div>
+                    <h3 class="text-xl font-bold mb-3">Purna Swaraj</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        January 26 was chosen to honor the "Purna Swaraj" (Total Independence) declaration made by the
+                        Indian National Congress in 1930.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="info-card bg-white p-8 rounded-2xl shadow-sm border-t-4 border-green-600">
+                    <div class="text-4xl mb-4">🎖️</div>
+                    <h3 class="text-xl font-bold mb-3">Rajpath Parade</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        The magnificent parade at Kartavya Path showcases India's defense capability, cultural and
+                        social heritage to the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 section-title">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-900">Glimpses of Glory</h2>
+                <div class="w-20 h-1 bg-green-600 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px]">
+                <!-- Using placeholder images from Unsplash with Patriotic themes -->
+                <div
+                    class="group relative overflow-hidden rounded-lg shadow-lg lg:col-span-2 lg:row-span-2 cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW5kaWElMjBnYXRlfGVufDB8fDB8fHww"
+                        alt="India Gate"
+                        class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">The Tricolor flies high</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1463592177119-bab2a00f3ccb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aW5kaWFuJTIwY3VsdHVyZXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Culture" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">Rich Culture</span>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1611680551824-535bd90d1415?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGluZGlhJTIwUGFyYWRlfGVufDB8fDB8fHww"
+                        alt="Parade" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">The Parade</span>
+                    </div>
+                </div>
+
+                <div
+                    class="group relative overflow-hidden rounded-lg shadow-lg lg:col-span-2 cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1737996159880-84645414d1db?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGluZGlhJTIwQXJteXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Army" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">Service Before Self</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-20 px-6 bg-gradient-to-b from-white to-orange-50">
+        <div class="container mx-auto max-w-2xl">
+            <div class="text-center mb-10 section-title">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-900">Republic Day Quiz for ASR 555 or ASR
+                    Connect</h2>
+                <p class="text-gray-600">Test your knowledge about the Indian Constitution.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gray-200">
+                    <div id="progress-bar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%">
+                    </div>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quiz-container">
+                    <div class="mb-6">
+                        <span id="question-number"
+                            class="text-sm font-bold text-orange-500 tracking-widest uppercase">Question 1</span>
+                        <h3 id="question-text" class="text-xl md:text-2xl font-bold text-gray-800 mt-2">Who was the
+                            first President of India?</h3>
+                    </div>
+
+                    <div id="options-container" class="space-y-3">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <div id="feedback" class="mt-4 h-6 text-sm font-semibold"></div>
+
+                    <button id="next-btn"
+                        class="mt-6 w-full py-3 bg-blue-900 text-white rounded-lg font-semibold hover:bg-blue-800 transition hidden">Next
+                        Question</button>
+                </div>
+
+                <!-- Result Container (Hidden initially) -->
+                <div id="result-container" class="hidden text-center py-8">
+                    <div class="text-6xl mb-4">ASR Connect 🇮🇳</div>
+                    <h3 class="text-2xl font-bold mb-2">Quiz Completed!</h3>
+                    <p class="text-gray-600 mb-6">Your Score: <span id="final-score"
+                            class="font-bold text-orange-500 text-xl">0</span>/5</p>
+                    <button onclick="restartQuiz()"
+                        class="px-6 py-2 border-2 border-blue-900 text-blue-900 rounded-full font-semibold hover:bg-blue-900 hover:text-white transition">Try
+                        Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-4 mb-8">
+                <div class="w-12 h-1 bg-orange-500"></div>
+                <div class="w-12 h-1 bg-white"></div>
+                <div class="w-12 h-1 bg-green-500"></div>
+            </div>
+            <p class="font-light text-gray-300 text-sm mb-4">
+                "Freedom is not given - it is taken. Be proud to be an Indian."
+            </p>
+            <p class="text-sm font-medium">Designed & Developed by
+                <span class="text-red-500 font-semibold">Amitkumar Valand</span> <span class="font-semibold">AVL
+                    Infotech</span>
+                <br class="hidden md:block">
+                <span class="text-sm opacity-90">
+                    Powering <span class="font-medium">ASR-555</span> & <span class="font-medium">ASR Connect</span>
+                    India 🇮🇳
+                </span>
+            </p>
+            <p class="text-xs text-gray-500 mt-8">&copy; AVL Infotech</span>. All rights reserved 🇮🇳.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+<script src="./main.js"></script>
+</body>
+
+</html>
