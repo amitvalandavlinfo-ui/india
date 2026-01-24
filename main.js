@@ -53,7 +53,6 @@ function animateParticles() {
     if (particles.length > 0) requestAnimationFrame(animateParticles);
 }
 
-
 document.addEventListener('DOMContentLoaded', () => {
 
     const audio = document.getElementById('bg-music');
@@ -61,31 +60,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('intro-overlay');
     const musicToggle = document.getElementById('music-toggle');
 
-    /* ---------------- MUSIC SETUP ---------------- */
-    audio.volume = 1.0;
+    /* ---------------- AUDIO SETUP (MOBILE SAFE) ---------------- */
+    audio.volume = 1.0;      // 🔊 loud
     audio.muted = false;
 
-    const enableMusic = () => {
+    let musicStarted = false;
+
+    const startMusic = () => {
+        if (musicStarted) return;
+
         audio.play().then(() => {
+            musicStarted = true;
             musicToggle.classList.remove('paused');
             musicToggle.classList.add('playing');
-        }).catch(() => { });
+        }).catch(() => {});
 
         // remove listeners after first interaction
-        document.removeEventListener('click', enableMusic);
-        document.removeEventListener('touchstart', enableMusic);
-        document.removeEventListener('keydown', enableMusic);
+        document.removeEventListener('touchstart', startMusic);
+        document.removeEventListener('click', startMusic);
+        document.removeEventListener('keydown', startMusic);
     };
 
-    // 🔥 FIRST USER INTERACTION ANYWHERE
-    document.addEventListener('click', enableMusic);
-    document.addEventListener('touchstart', enableMusic);
-    document.addEventListener('keydown', enableMusic);
+    // 🔥 MOBILE FIRST (REQUIRED)
+    document.addEventListener('touchstart', startMusic, { passive: true });
+
+    // 🔥 PC BACKUP
+    document.addEventListener('click', startMusic);
+    document.addEventListener('keydown', startMusic);
 
     /* ---------------- AUTO ENTER (15 SEC) ---------------- */
     setTimeout(() => {
-        enterBtn?.click();
-    }, 7000);
+        startExperience();
+    }, 15000);
 
     /* ---------------- PARTICLES ---------------- */
     createBlast();
@@ -94,11 +100,11 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------------- GSAP INTRO ---------------- */
     const tl = gsap.timeline();
     tl.to("#intro-text-1", { opacity: 1, duration: 1.5, y: -20 })
-        .to("#intro-text-2", { opacity: 1, duration: 1.5, delay: 0.5 })
-        .to("#enter-btn", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.5");
+      .to("#intro-text-2", { opacity: 1, duration: 1.5, delay: 0.5 })
+      .to("#enter-btn", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.5");
 
     /* ---------------- ENTER EXPERIENCE ---------------- */
-    const startExperience = () => {
+    function startExperience() {
         gsap.to(overlay, {
             opacity: 0,
             duration: 1,
@@ -107,8 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 initScrollAnimations();
             }
         });
-    };
+    }
 
+    // Manual click still works
     enterBtn.addEventListener('click', startExperience);
 
     /* ---------------- MUSIC TOGGLE ---------------- */
@@ -127,29 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// --- 3. Scroll Animations (ScrollTrigger) ---
-function initScrollAnimations() {
-    gsap.registerPlugin(ScrollTrigger);
 
-    // Hero Text & Flag
-    gsap.to("#hero-flag", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" });
-    gsap.to(".hero-text", { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: "power2.out" });
-
-    // Section Headers
-    gsap.utils.toArray('.section-title').forEach(section => {
-        gsap.from(section, {
-            scrollTrigger: {
-                trigger: section,
-                start: "top 80%",
-            },
-            y: 30,
-            opacity: 0,
-            duration: 0.8
-        });
-    });
-
-    // Cards
-    gsap.utils.toArray('.info-card').forEach((card, i) => {
+forEach((card, i) => {
         gsap.from(card, {
             scrollTrigger: {
                 trigger: card,
