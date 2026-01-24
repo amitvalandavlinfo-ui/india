@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ⏳ AUTO ENTER AFTER 15 SECONDS
     setTimeout(() => {
         startExperience(); // ✅ direct call
-    }, 15000);
+    }, 7500);
 
     /* ---------- MUSIC TOGGLE ---------- */
     musicToggle.addEventListener('click', () => {
