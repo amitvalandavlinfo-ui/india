@@ -174,3 +174,122 @@ function initScrollAnimations() {
         });
     });
                           }
+
+
+
+
+
+/* =====================================================
+   4. QUIZ LOGIC (RESTORED)
+===================================================== */
+
+const quizData = [
+    {
+        q: "When did the Constitution of India come into effect?",
+        options: ["26 Nov 1949", "15 Aug 1947", "26 Jan 1950", "2 Oct 1948"],
+        a: 2
+    },
+    {
+        q: "Who was the Chairman of the Drafting Committee?",
+        options: ["Jawaharlal Nehru", "Dr. B.R. Ambedkar", "Sardar Patel", "Dr. Rajendra Prasad"],
+        a: 1
+    },
+    {
+        q: "How many spokes does the Ashoka Chakra have?",
+        options: ["20", "22", "24", "26"],
+        a: 2
+    },
+    {
+        q: "What does the Saffron color in the flag represent?",
+        options: ["Peace", "Truth", "Growth", "Strength & Courage"],
+        a: 3
+    },
+    {
+        q: "Who takes the military salute during the parade in New Delhi?",
+        options: ["The Prime Minister", "The President", "The Chief Justice", "The Defence Minister"],
+        a: 1
+    }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+const qContainer = document.getElementById('quiz-container');
+const rContainer = document.getElementById('result-container');
+const qText = document.getElementById('question-text');
+const optContainer = document.getElementById('options-container');
+const nextBtn = document.getElementById('next-btn');
+const qNum = document.getElementById('question-number');
+const progressBar = document.getElementById('progress-bar');
+const feedback = document.getElementById('feedback');
+
+function loadQuiz() {
+    answered = false;
+    nextBtn.classList.add('hidden');
+    feedback.innerHTML = '';
+
+    const data = quizData[currentQ];
+    qNum.innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+    qText.innerText = data.q;
+
+    progressBar.style.width = `${(currentQ / quizData.length) * 100}%`;
+
+    optContainer.innerHTML = '';
+    data.options.forEach((opt, index) => {
+        const btn = document.createElement('div');
+        btn.className =
+            'option-btn border border-gray-200 p-4 rounded-lg cursor-pointer text-gray-700 font-medium hover:bg-orange-50';
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(index, btn);
+        optContainer.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, btnElement) {
+    if (answered) return;
+    answered = true;
+
+    const correct = quizData[currentQ].a;
+    const allOpts = optContainer.children;
+
+    if (selected === correct) {
+        score++;
+        btnElement.classList.add('correct');
+        feedback.innerHTML = '<span class="text-green-600">Correct! 🎉</span>';
+    } else {
+        btnElement.classList.add('wrong');
+        allOpts[correct].classList.add('correct');
+        feedback.innerHTML =
+            '<span class="text-red-600">Oops! Correct answer highlighted.</span>';
+    }
+
+    nextBtn.classList.remove('hidden');
+}
+
+nextBtn.onclick = () => {
+    currentQ++;
+    if (currentQ < quizData.length) {
+        loadQuiz();
+    } else {
+        showResults();
+    }
+};
+
+function showResults() {
+    qContainer.classList.add('hidden');
+    rContainer.classList.remove('hidden');
+    document.getElementById('final-score').innerText = score;
+    progressBar.style.width = '100%';
+}
+
+function restartQuiz() {
+    score = 0;
+    currentQ = 0;
+    rContainer.classList.add('hidden');
+    qContainer.classList.remove('hidden');
+    loadQuiz();
+}
+
+// Initial load
+loadQuiz();
